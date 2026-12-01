@@ -336,7 +336,7 @@
         return td;
     }
 
-    function buildTeamCell(text, className) {
+    function buildTeamCell(text, className, wearText, wearClass) {
         var td = document.createElement("td");
         if (className) td.className = className;
         if (!text) return td;
@@ -345,6 +345,14 @@
             return td;
         }
         td.appendChild(makePill(text));
+        // Phone-only copy of the header jersey note. CSS hides it above 600px.
+        // Bye weeks return above, and an empty wear string adds nothing.
+        if (wearText) {
+            var note = document.createElement("span");
+            note.className = "wear-note " + wearClass;
+            note.textContent = wearText;
+            td.appendChild(note);
+        }
         return td;
     }
 
@@ -406,9 +414,9 @@
             if (g.field && !/^field\b/i.test(g.field)) fieldCell.classList.add("field-bare");
             tr.appendChild(fieldCell);
             tr.appendChild(buildCell(g.time, "text-center"));
-            tr.appendChild(buildTeamCell(homeText, homeClass));
+            tr.appendChild(buildTeamCell(homeText, homeClass, HOME_WEAR, "wear-white"));
             tr.appendChild(buildCell(g.homeScore, "score-cell"));
-            tr.appendChild(buildTeamCell(awayText, awayClass));
+            tr.appendChild(buildTeamCell(awayText, awayClass, AWAY_WEAR, "wear-black"));
             tr.appendChild(buildCell(g.awayScore, "score-cell"));
 
             tbody.appendChild(tr);
@@ -503,6 +511,14 @@
 
     loadSchedule();
 
+    // Wear labels sit in the team cell on phones. Match the team name only,
+    // so a search for "white" does not hit every home row.
+    function teamFilterText(cell) {
+        if (!cell) return "";
+        var pill = cell.querySelector(".team-pill");
+        return (pill ? pill.textContent : cell.textContent).toUpperCase();
+    }
+
     var search = document.getElementById("teamSearch");
     if (search) {
         search.addEventListener("keyup", function () {
@@ -516,8 +532,8 @@
                 var hasVisibleRow = false;
 
                 for (var i = 0; i < rows.length; i++) {
-                    var homeTeam = rows[i].cells[3] ? rows[i].cells[3].textContent.toUpperCase() : "";
-                    var awayTeam = rows[i].cells[5] ? rows[i].cells[5].textContent.toUpperCase() : "";
+                    var homeTeam = teamFilterText(rows[i].cells[3]);
+                    var awayTeam = teamFilterText(rows[i].cells[5]);
 
                     if (homeTeam.indexOf(filter) > -1 || awayTeam.indexOf(filter) > -1 || filter === "") {
                         rows[i].style.display = "";

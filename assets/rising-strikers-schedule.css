@@ -123,6 +123,12 @@
     border: 1px solid #222222;
 }
 
+/* Phone copy of the jersey note, placed under the team name.
+   Desktop keeps the note in the column header only. */
+.schedule-table td > .wear-note {
+    display: none;
+}
+
 .memorial-day-row td {
     text-align: center;
     font-weight: bold;
@@ -240,6 +246,18 @@
     .schedule-table td:nth-child(5) { grid-column: 2; grid-row: 3; }
     .schedule-table td:nth-child(6) { grid-column: 1; grid-row: 4; }
     .schedule-table td:nth-child(7) { grid-column: 2; grid-row: 4; }
+    /* Jersey pill under the team name. The score stays on the same grid
+       row; top-align that pair so the score lines up with the name and
+       the pill hangs beneath it. Rows without a pill are unchanged. */
+    .schedule-table td > .wear-note {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 4px 0 0;
+    }
+    .schedule-table tr:has(td > .wear-note) > td:nth-child(n + 4) {
+        align-self: start;
+    }
     .schedule-table td.score-cell {
         width: 46px !important;
         min-height: 28px;
