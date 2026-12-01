@@ -123,6 +123,12 @@
     border: 1px solid #222222;
 }
 
+/* Phone-only jersey legend inside each week header.
+   Hidden on desktop, where the notes stay in the column header. */
+.wear-legend {
+    display: none;
+}
+
 .memorial-day-row td {
     text-align: center;
     font-weight: bold;
@@ -196,6 +202,17 @@
     .schedule-container { padding: 0 10px 8px; }
     .schedule-title { font-size: 22px; }
     .wear-note { display: block; margin-left: 0; margin-top: 3px; }
+    .week-header .wear-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+    }
+    .week-header .wear-legend .wear-note {
+        display: inline-block;
+        margin: 0;
+    }
     .team-pill { font-size: 13px; padding: 3px 10px; }
 
     /* The 7-column table is wider than a phone. Stack each game so both

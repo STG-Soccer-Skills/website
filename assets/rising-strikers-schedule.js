@@ -375,6 +375,25 @@
         return thead;
     }
 
+    function wearLegendPill(prefix, wearText, wearClass) {
+        var pill = document.createElement("span");
+        pill.className = "wear-note " + wearClass;
+        pill.textContent = prefix + ": " + wearText;
+        return pill;
+    }
+
+    /* One legend for the week, inside the week header so the team search
+       still hides the header and the legend together. Omitted entirely
+       when the page does not set HOME_WEAR / AWAY_WEAR. */
+    function buildWearLegend() {
+        if (!HOME_WEAR && !AWAY_WEAR) return null;
+        var legend = document.createElement("div");
+        legend.className = "wear-legend";
+        if (HOME_WEAR) legend.appendChild(wearLegendPill("Home", HOME_WEAR, "wear-white"));
+        if (AWAY_WEAR) legend.appendChild(wearLegendPill("Away", AWAY_WEAR, "wear-black"));
+        return legend;
+    }
+
     function renderGroup(mount, group) {
         var isFinals = isFinalsWeek(group.week);
         var firstWithDate = group.games.find(function (g) { return g.dateObj; });
@@ -383,7 +402,13 @@
 
         var header = document.createElement("div");
         header.className = "week-header";
-        header.textContent = weekLabel(group.week, headerDateObj, rawDate);
+        var legend = buildWearLegend();
+        if (legend) {
+            header.appendChild(document.createTextNode(weekLabel(group.week, headerDateObj, rawDate)));
+            header.appendChild(legend);
+        } else {
+            header.textContent = weekLabel(group.week, headerDateObj, rawDate);
+        }
         mount.appendChild(header);
 
         var table = document.createElement("table");
