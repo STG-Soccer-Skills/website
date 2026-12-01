@@ -382,6 +382,12 @@
         return pill;
     }
 
+    function markWearSide(td, wearText, sideClass) {
+        if (!wearText || td.classList.contains("bye-week")) return;
+        if (!td.querySelector(".team-pill")) return;
+        td.classList.add(sideClass);
+    }
+
     /* One legend for the week, inside the week header so the team search
        still hides the header and the legend together. Omitted entirely
        when the page does not set HOME_WEAR / AWAY_WEAR. */
@@ -431,9 +437,16 @@
             if (g.field && !/^field\b/i.test(g.field)) fieldCell.classList.add("field-bare");
             tr.appendChild(fieldCell);
             tr.appendChild(buildCell(g.time, "text-center"));
-            tr.appendChild(buildTeamCell(homeText, homeClass));
+            var homeCell = buildTeamCell(homeText, homeClass);
+            var awayCell = buildTeamCell(awayText, awayClass);
+            // Phone CSS recolors these to the legend jersey. Bye weeks have
+            // no pill, and an empty wear string adds no class, so desktop
+            // team colors and pages without wear notes stay as they are.
+            markWearSide(homeCell, HOME_WEAR, "wear-side-home");
+            markWearSide(awayCell, AWAY_WEAR, "wear-side-away");
+            tr.appendChild(homeCell);
             tr.appendChild(buildCell(g.homeScore, "score-cell"));
-            tr.appendChild(buildTeamCell(awayText, awayClass));
+            tr.appendChild(awayCell);
             tr.appendChild(buildCell(g.awayScore, "score-cell"));
 
             tbody.appendChild(tr);

@@ -257,6 +257,22 @@
     .schedule-table td:nth-child(5) { grid-column: 2; grid-row: 3; }
     .schedule-table td:nth-child(6) { grid-column: 1; grid-row: 4; }
     .schedule-table td:nth-child(7) { grid-column: 2; grid-row: 4; }
+    /* Same jersey colors as the week legend. !important beats the inline
+       team color, and only inside this breakpoint, so desktop is unchanged. */
+    .schedule-table td.wear-side-home > .team-pill {
+        background-color: #ffffff !important;
+        background-image: none !important;
+        color: #444 !important;
+        border-color: #ccc !important;
+        padding-left: 10px !important;
+    }
+    .schedule-table td.wear-side-away > .team-pill {
+        background-color: #222222 !important;
+        background-image: none !important;
+        color: #ffffff !important;
+        border-color: #222222 !important;
+        padding-left: 10px !important;
+    }
     .schedule-table td.score-cell {
         width: 46px !important;
         min-height: 28px;
